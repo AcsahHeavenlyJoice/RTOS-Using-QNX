@@ -4,9 +4,9 @@
 
 ## Scenario-Based Question
 
-**Scenario:** A QNX-based server provides a few simple services to client programs. A user at the client wants to choose a service from a menu: add two numbers, multiply two numbers, or get the current date and time from the server.
+**Scenario:** A stationery shop has a billing counter computer connected to the shop's main computer. The cashier uses a menu on the billing counter to ask the main computer for help: to add the prices of two items to get the total bill, to multiply the price of an item by the number of items bought, or to get the current date and time to print on the bill. When the work is over, the cashier chooses Exit.
 
-**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and numbers to the server, and display the reply. The server should wait for requests continuously, use a `switch` statement on the request type to calculate the sum or the product or to get the current date and time, and send the result back to the client.
+**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client (billing counter) should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and the two numbers to the server, and display the reply. The server (the shop's main computer) should wait for requests continuously, use a `switch` statement on the request type to add the two numbers, multiply them, or get the current date and time, and send the result back to the client.
 
 ---
 
