@@ -1,179 +1,117 @@
-# Experiment 402: Repeating Timer using Pulse Messages in QNX
-
-## Aim
-
-To implement a **repeating timer in QNX** that periodically wakes a thread by sending **pulse messages**.
+# Experiment-402 : Interrupt Handling using an Interrupt Service Thread (IST) in QNX
 
 ---
 
-## Objective
+## Scenario-Based Question
 
-* To understand **timer creation in QNX** using `timer_create()`.
-* To learn how **pulse events are generated using SIGEV_PULSE_INIT()`.
-* To demonstrate **periodic task execution using a repeating timer**.
+**Scenario:** A smart home controller has a doorbell button connected to it. Instead of checking the button again and again, which wastes processor time, the controller should wait quietly until the button is pressed. The button press wakes it up through a hardware interrupt. Every time the bell is pressed, the controller must display a message that the interrupt was received, and then be ready for the next press.
 
----
-
-## Problem Statement
-
-Develop a QNX program that creates a **repeating timer**.
-When the timer expires, it sends a **pulse message to a channel**.
-The program waits in a `MsgReceive()` loop and processes the pulse whenever the timer expires.
-
-The timer should:
-
-* Trigger the **first event after 5 seconds**.
-* Then **repeat every 1.5 seconds**.
+**Question:** Write a C program for QNX that handles a hardware interrupt using an Interrupt Service Thread (IST). The program should attach the calling thread to interrupt number 5 using `InterruptAttachThread()`, display "Waiting for interrupt...", and then wait using `InterruptWait()`. Each time an interrupt occurs, it should display "Interrupt received!" and re-enable the interrupt using `InterruptUnmask()` so that the next interrupt can be received.
 
 ---
 
-# Algorithm
+## Hardware Requirements
+
+### For VMware Setup
+- Host PC / Laptop (Intel/AMD processor)
+- Minimum 8 GB RAM recommended
+- Ethernet or Wi-Fi network interface
+- VMware Workstation / VMware Player
+- QNX Neutrino image configured for x86_64 virtual machine
+
+---
+
+## Software / Tools Required  
+
+- QNX Momentics IDE (installed on host machine)
+- QNX Neutrino RTOS image for the VMware VM
+- QNX cross-compiler toolchain (`qcc`)
+- Target connection through:
+  - Network (preferred) **or**
+  - Serial console
+
+---
+
+## Algorithm
 
 1. Start the program.
-2. Declare variables for:
-
-   * Channel ID
-   * Connection ID
-   * Timer ID
-   * Timer specification
-   * Message structure for pulses.
-3. Create a **channel using `ChannelCreate()`**.
-4. Attach a **connection to the channel using `ConnectAttach()`**.
-5. Initialize a **pulse event using `SIGEV_PULSE_INIT()`**.
-6. Create a **timer using `timer_create()`**.
-7. Configure the timer using `itimerspec`:
-
-   * Set first expiry to **5 seconds**.
-   * Set repeating interval to **1.5 seconds**.
-8. Start the timer using `timer_settime()`.
-9. Enter an infinite loop.
-10. Wait for incoming messages using `MsgReceive()`.
-11. If a pulse message is received:
-
-    * Check the pulse code.
-12. If the pulse code matches the timer event:
-
-    * Print **"Timer expired – pulse received"**.
-13. Continue waiting for the next timer pulse.
+2. Define the interrupt number `INTNUM` as 5.
+3. Attach the calling thread to the interrupt using `InterruptAttachThread(INTNUM, 0)`. The thread becomes the Interrupt Service Thread (IST), and the returned interrupt ID is stored in `id`. If it returns -1, print an error message and terminate.
+4. Print **"Waiting for interrupt..."**.
+5. Repeat the following steps continuously:
+   1. Wait for the interrupt using `InterruptWait()`. The thread stays blocked until the interrupt occurs.
+   2. Print **"Interrupt received!"**.
+   3. Re-enable (unmask) the interrupt using `InterruptUnmask()` with the saved `id`. The kernel masks the interrupt automatically when it occurs, so it must be unmasked to receive the next interrupt.
+6. The program keeps running until it is stopped by the user.
 
 ---
 
-# Program
+## Program
 
-```c id="rtm0pf"
-/*
- * reptimer.c
- */
+> **Note:** The program must run with permission to attach to interrupts (the interrupt ability). `INTNUM` (5) must be an interrupt that your hardware or virtual machine actually generates; otherwise the program keeps waiting. The program runs in an infinite loop, so stop it with `Ctrl+C`.
 
-#include <stdlib.h>
+```c
 #include <stdio.h>
-#include <errno.h>
 #include <sys/neutrino.h>
-#include <sys/dispatch.h>
-#include <unistd.h>
-#include <signal.h>
-#include <time.h>
-#include <string.h>
 
-#define TIMER_PULSE_EVENT (_PULSE_CODE_MINAVAIL + 7)
+#define INTNUM 5
 
-typedef union
+int main()
 {
-    struct _pulse pulse;
-} message_t;
+    int id;
 
-int main(int argc, char *argv[])
-{
-    rcvid_t rcvid;
-    struct sigevent event;
-    int chid, coid;
-    message_t msg;
-    timer_t timerid;
-    struct itimerspec it;
+    // Attach the thread to the interrupt
+    id = InterruptAttachThread(INTNUM, 0);
 
-    chid = ChannelCreate(_NTO_CHF_PRIVATE);
-    if (chid == -1)
-    {
-        fprintf(stderr, "ChannelCreate failed: %s\n", strerror(errno));
-        exit(EXIT_FAILURE);
+    if (id == -1) {
+        perror("InterruptAttachThread");
+        return -1;
     }
 
-    coid = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);
-    if (coid == -1)
-    {
-        fprintf(stderr, "ConnectAttach failed: %s\n", strerror(errno));
-        exit(EXIT_FAILURE);
+    printf("Waiting for interrupt...\n");
+
+    while (1) {
+
+        // Wait for an interrupt
+        InterruptWait(0, NULL);
+
+        printf("Interrupt received!\n");
+
+        // Re-enable the interrupt
+        InterruptUnmask(0, id);
     }
 
-    SIGEV_PULSE_INIT(&event, coid, 10, TIMER_PULSE_EVENT, 0);
-
-    if (timer_create(CLOCK_MONOTONIC, &event, &timerid) == -1)
-    {
-        perror("timer_create");
-        exit(EXIT_FAILURE);
-    }
-
-    it.it_value.tv_sec = 5;
-    it.it_value.tv_nsec = 0;
-
-    it.it_interval.tv_sec = 1;
-    it.it_interval.tv_nsec = 500 * 1000 * 1000;
-
-    if (timer_settime(timerid, 0, &it, NULL) == -1)
-    {
-        perror("timer_settime");
-        exit(EXIT_FAILURE);
-    }
-
-    while (1)
-    {
-        rcvid = MsgReceive(chid, &msg, sizeof(msg), NULL);
-
-        if (rcvid == -1)
-        {
-            fprintf(stderr, "MsgReceive failed: %s\n", strerror(errno));
-            continue;
-        }
-
-        if (rcvid == 0)
-        {
-            switch (msg.pulse.code)
-            {
-                case TIMER_PULSE_EVENT:
-                    printf("got our pulse, the timer must have expired\n");
-                    break;
-
-                default:
-                    printf("unexpected pulse code: %d\n", msg.pulse.code);
-                    break;
-            }
-        }
-    }
+    return 0;
 }
 ```
 
 ---
 
-# Expected Output
+## Sample Output
 
-```text id="aq8s4n"
-got our pulse, the timer must have expired
-got our pulse, the timer must have expired
-got our pulse, the timer must have expired
-got our pulse, the timer must have expired
-...
+```text
+Waiting for interrupt...
+Interrupt received!
+Interrupt received!
+Interrupt received!
 ```
 
-*(The message appears every 1.5 seconds after the initial 5-second delay.)*
+*(One "Interrupt received!" line appears each time an interrupt occurs. The program keeps running and waiting until it is stopped.)*
 
 ---
 
-# Output
+## Output
 
+<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) -->
+
+<br>
+<br>
+<br>
+<br>
 
 ---
 
-# Result
+## Result
+Thus, a hardware interrupt was successfully handled on the QNX operating system running in a VMware virtual machine using an Interrupt Service Thread. The thread was attached to the interrupt using `InterruptAttachThread()`, waited for it using `InterruptWait()`, displayed "Interrupt received!" for each interrupt, and re-enabled the interrupt using `InterruptUnmask()`.
 
-Thus, a **repeating timer using pulse messages in QNX** was successfully implemented.
-The timer periodically generated pulses that were received through the **MsgReceive() loop**, demonstrating **periodic task execution in QNX**.
+---
