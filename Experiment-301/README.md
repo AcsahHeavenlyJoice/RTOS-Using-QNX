@@ -2,8 +2,11 @@
 
 ---
 
-## Objective  
-To create, build, and execute a server program and a client program in QNX that communicate using synchronous message passing. The client sends two integers to the server using `MsgSend()`, the server receives them using `MsgReceive()`, adds them, and returns the sum using `MsgReply()`, on QNX running inside a VMware virtual machine.
+## Scenario-Based Question
+
+**Scenario:** In a QNX-based system, a client process needs a server process to do a small calculation for it. The client sends two numbers to the server, and the server adds them and sends the sum back, which the client then displays.
+
+**Question:** Write two C programs for QNX, a server and a client, that communicate using message passing. The server should create a channel, display its PID and channel ID (CHID), wait for a message, add the two numbers received, and reply with the sum. The client should take the server PID and CHID as command-line arguments, connect to the server, send the numbers 12 and 8, and display the result received from the server.
 
 ---
 
