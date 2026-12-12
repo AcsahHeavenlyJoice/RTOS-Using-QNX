@@ -4,9 +4,9 @@
 
 ## Scenario-Based Question
 
-**Scenario:** A QNX-based controller has two tasks (threads) that both update the same shared counter, for example the number of items processed. If both tasks update the counter at the same time, the count can become wrong, so the engineer must make sure that only one task updates it at a time.
+**Scenario:** A shopping mall has two entrance gates, and each gate has a sensor that counts the people entering. Both sensors add to one common visitor counter shown at the reception desk. If both gates update the counter at the very same moment, one visitor can be missed and the total becomes wrong. To avoid this, only one gate should be allowed to update the counter at a time.
 
-**Question:** Write a C program for QNX that creates two threads. Each thread should increment a shared counter 5 times and display its thread name and the counter value after each increment. Use a mutex so that only one thread updates the counter at a time. After both threads finish, the main program should display the final counter value.
+**Question:** Write a C program for QNX that simulates the two gates using two threads (Thread 1 and Thread 2). Each thread should count 5 visitors by incrementing the shared counter 5 times, and display its thread name and the counter value after each increment. Use a mutex so that only one thread updates the counter at a time. After both threads finish, the main program should display the final counter value (the total number of visitors).
 
 ---
 
