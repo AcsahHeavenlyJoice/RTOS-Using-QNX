@@ -4,9 +4,9 @@
 
 ## Scenario-Based Question
 
-**Scenario:** In a modern car, the dashboard display gets its information from the vehicle's main control unit. The driver uses a menu on the dashboard to ask the control unit to add the distances of two trips to get the total distance travelled, to multiply the average speed by the travel time to get the distance covered, or to give the current date and time to stamp the trip log. When the drive is over, the driver chooses Exit.
+**Scenario:** A company is developing a simple calculator application for a QNX-based device. To keep the screen and the processing separate, the calculator screen does not calculate anything by itself. The user picks an option from a menu: add two numbers, multiply two numbers, or show the current date and time. The calculator sends the request to a calculation server, which does the work and sends the answer back to be displayed.
 
-**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client (dashboard display) should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and the two numbers to the server, and display the reply. The server (the vehicle's main control unit) should wait for requests continuously, use a `switch` statement on the request type to add the two numbers, multiply them, or get the current date and time, and send the result back to the client.
+**Question:** Develop this calculator as a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client (calculator screen) should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and the two numbers to the server, and display the reply. The server (calculation server) should wait for requests continuously, use a `switch` statement on the request type to add the two numbers, multiply them, or get the current date and time, and send the result back to the client.
 
 ---
 
