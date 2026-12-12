@@ -2,8 +2,11 @@
 
 ---
 
-## Objective  
-To create, build, and execute a multithreaded C program in QNX in which two threads increment a shared counter, using a POSIX mutex (`pthread_mutex_t`) to protect the critical section and prevent a race condition, on QNX running inside a VMware virtual machine.
+## Scenario-Based Question
+
+**Scenario:** A QNX-based controller has two tasks (threads) that both update the same shared counter, for example the number of items processed. If both tasks update the counter at the same time, the count can become wrong, so the engineer must make sure that only one task updates it at a time.
+
+**Question:** Write a C program for QNX that creates two threads. Each thread should increment a shared counter 5 times and display its thread name and the counter value after each increment. Use a mutex so that only one thread updates the counter at a time. After both threads finish, the main program should display the final counter value.
 
 ---
 
