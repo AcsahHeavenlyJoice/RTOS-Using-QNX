@@ -4,9 +4,9 @@
 
 ## Scenario-Based Question
 
-**Scenario:** A stationery shop has a billing counter computer connected to the shop's main computer. The cashier uses a menu on the billing counter to ask the main computer for help: to add the prices of two items to get the total bill, to multiply the price of an item by the number of items bought, or to get the current date and time to print on the bill. When the work is over, the cashier chooses Exit.
+**Scenario:** In a modern car, the dashboard display gets its information from the vehicle's main control unit. The driver uses a menu on the dashboard to ask the control unit to add the distances of two trips to get the total distance travelled, to multiply the average speed by the travel time to get the distance covered, or to give the current date and time to stamp the trip log. When the drive is over, the driver chooses Exit.
 
-**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client (billing counter) should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and the two numbers to the server, and display the reply. The server (the shop's main computer) should wait for requests continuously, use a `switch` statement on the request type to add the two numbers, multiply them, or get the current date and time, and send the result back to the client.
+**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client (dashboard display) should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and the two numbers to the server, and display the reply. The server (the vehicle's main control unit) should wait for requests continuously, use a `switch` statement on the request type to add the two numbers, multiply them, or get the current date and time, and send the result back to the client.
 
 ---
 
