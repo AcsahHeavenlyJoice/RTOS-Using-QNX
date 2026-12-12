@@ -93,6 +93,41 @@
 
 ---
 
+## Project Source Code Access
+
+> *The complete code of your project must be available online so that your faculty can open, build and run it. Create a GitHub repository for your project, upload all the files, and fill in the details below. Make sure the repository is public, or shared with your faculty, before you submit.*
+
+| Item | Details |
+|------|---------|
+| GitHub Repository Link | [https://github.com/your-username/your-project-name] |
+| Branch | [main] |
+| Folder with the source code | [Folder name, for example src/] |
+| QR Code of the Repository (optional) | [Add the QR code image, e.g. ![QR Code](qr_code.png)] |
+
+**Files in the repository**
+
+| File / Folder | Description |
+|---------------|-------------|
+| [File name, for example main.c] | [What this file does] |
+| [File name, for example Makefile] | [What this file does] |
+| [File name, for example README.md] | [What this file does] |
+
+**Get the code**
+
+```bash
+git clone [your repository link]
+cd [your project folder]
+```
+
+**Build and run on QNX**
+
+```bash
+[Build command, for example: make]
+[Run command, for example: ./your_program]
+```
+
+---
+
 ## Sample Output
 
 > *Show the output that your program is expected to produce, as text.*
