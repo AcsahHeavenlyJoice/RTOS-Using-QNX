@@ -2,8 +2,11 @@
 
 ---
 
-## Objective  
-To create, build, and execute a C program in QNX that creates a child process using `fork()` and displays the process ID (PID) of the parent and child processes, on QNX running inside a VMware virtual machine.
+## Scenario-Based Question
+
+**Scenario:** A QNX-based controller has a main application that must start a second process to handle a new task. The engineer wants to confirm that the new process was created correctly by checking the process IDs of both processes.
+
+**Question:** Write a C program for QNX that creates a new process using `fork()`. The new process (child) should display its own PID and the PID of its parent. The original process (parent) should display its own PID and the PID of the child. Both processes should then wait for 30 seconds before exiting. If the process cannot be created, display an error message.
 
 ---
 
