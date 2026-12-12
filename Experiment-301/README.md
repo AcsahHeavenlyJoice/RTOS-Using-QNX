@@ -4,9 +4,9 @@
 
 ## Scenario-Based Question
 
-**Scenario:** In a QNX-based system, a client process needs a server process to do a small calculation for it. The client sends two numbers to the server, and the server adds them and sends the sum back, which the client then displays.
+**Scenario:** In a canteen, the billing counter computer does not calculate the bill by itself. It sends the prices of two items to the canteen's main server, and the server adds them and sends back the total amount to be paid, which the counter then shows to the customer.
 
-**Question:** Write two C programs for QNX, a server and a client, that communicate using message passing. The server should create a channel, display its PID and channel ID (CHID), wait for a message, add the two numbers received, and reply with the sum. The client should take the server PID and CHID as command-line arguments, connect to the server, send the numbers 12 and 8, and display the result received from the server.
+**Question:** Write two C programs for QNX, a server (the canteen's main computer) and a client (the billing counter), that communicate using message passing. The server should create a channel, display its PID and channel ID (CHID), wait for a request, add the two prices received, and reply with the total. The client should take the server PID and CHID as command-line arguments, connect to the server, send the prices 12 and 8 (in rupees), and display the total bill received from the server.
 
 ---
 
