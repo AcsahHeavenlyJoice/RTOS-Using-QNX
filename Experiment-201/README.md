@@ -2,8 +2,11 @@
 
 ---
 
-## Objective  
-To create, build, and execute a parent program and a child program in QNX, where the parent creates a new child process using `posix_spawn()`, waits for it to finish using `waitpid()`, and both processes display their process ID (PID), on QNX running inside a VMware virtual machine.
+## Scenario-Based Question
+
+**Scenario:** A QNX-based controller has a main application and a separate helper program stored as its own executable. When a task starts, the main application must launch the helper program as a new process and wait until it finishes. The engineer wants to confirm that the helper program was launched correctly by checking the process IDs of both programs.
+
+**Question:** Write two C programs for QNX. The child program should display its own PID and the PID of its parent. The parent program should display its own PID, launch the child program using `posix_spawn()`, display the PID of the child, and wait for the child to finish using `waitpid()`. If the child program cannot be launched, the parent should display an error message.
 
 ---
 
