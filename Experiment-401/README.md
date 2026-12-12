@@ -1,84 +1,148 @@
-# Experiment 401: Interrupt Handling with Counter in QNX
-
-## Aim
-
-To implement **hardware interrupt handling in QNX** and maintain a **count of the number of interrupts received**.
+# Experiment-401 : Inter-Process Communication using Shared Memory in QNX
 
 ---
 
-## Objective
+## Scenario-Based Question
 
-* To understand **interrupt handling in QNX Neutrino RTOS**.
-* To use **InterruptAttach()** and **InterruptWait()** functions.
-* To maintain a **counter to track the number of interrupts received**.
+**Scenario:** In an office, two employees share a common notice board. The first employee (Process A) writes a message on the notice board. The second employee (Process B) reads the same message from the board, instead of receiving it directly, and then takes the board down when finished.
 
----
-
-## Problem Statement
-
-Develop a QNX program that **attaches to a hardware interrupt (e.g., keyboard interrupt)** and waits for the interrupt to occur.
-Each time the interrupt occurs, the program should **display a message and increment a counter showing how many times the interrupt has been received**.
+**Question:** Write two C programs for QNX that communicate using POSIX shared memory. The writer program (Process A) should create a shared memory object named `/demo_shm` of 1024 bytes, write the message "Hello from QNX Process A!" into it, and display a confirmation message. The reader program (Process B) should open the existing shared memory object, display the message read from it, and then remove the shared memory object.
 
 ---
 
-# Algorithm
+## Hardware Requirements
 
-1. Start the program.
-2. Declare a variable for the **interrupt number (IRQ)**.
-3. Declare a variable to store the **interrupt attachment ID**.
-4. Declare and initialize a **counter variable to 0**.
-5. Display a message indicating the start of the interrupt example.
-6. Attach to the interrupt using `InterruptAttach()`.
-7. If interrupt attachment fails:
-
-   * Display the error message.
-   * Terminate the program.
-8. Display a message indicating successful interrupt attachment.
-9. Enter an infinite loop.
-10. Wait for the interrupt using `InterruptWait()`.
-11. When the interrupt occurs:
-
-    * Print **"Interrupt received! Count is X"**.
-12. Increment the counter value.
-13. Continue waiting for the next interrupt.
+### For VMware Setup
+- Host PC / Laptop (Intel/AMD processor)
+- Minimum 8 GB RAM recommended
+- Ethernet or Wi-Fi network interface
+- VMware Workstation / VMware Player
+- QNX Neutrino image configured for x86_64 virtual machine
 
 ---
 
-# Program
+## Software / Tools Required  
 
-```c id="xtm12h"
+- QNX Momentics IDE (installed on host machine)
+- QNX Neutrino RTOS image for the VMware VM
+- QNX cross-compiler toolchain (`qcc`)
+- Target connection through:
+  - Network (preferred) **or**
+  - Serial console
+
+---
+
+## Algorithm
+
+### Writer Program (Process A)
+
+1. Start the writer program.
+2. Create the shared memory object **"/demo_shm"** using `shm_open()` with the flags `O_CREAT | O_RDWR`. If it fails, print an error message and terminate.
+3. Set the size of the shared memory object to 1024 bytes using `ftruncate()`. If it fails, print an error message and terminate.
+4. Map the shared memory into the address space of the process using `mmap()` with `PROT_READ | PROT_WRITE` and `MAP_SHARED`. If it fails, print an error message and terminate.
+5. Copy the message **"Hello from QNX Process A!"** into the shared memory using `strcpy()`.
+6. Print **"Writer: Message written to shared memory"**.
+7. Remove the mapping using `munmap()` and close the file descriptor using `close()`. The shared memory object, with its message, stays in the system.
+8. Return 0 and end the program.
+
+### Reader Program (Process B)
+
+1. Start the reader program.
+2. Open the existing shared memory object **"/demo_shm"** using `shm_open()` with the flag `O_RDWR`.
+3. Map the shared memory into the address space of the process using `mmap()` with `PROT_READ | PROT_WRITE` and `MAP_SHARED`.
+4. Read the message from the shared memory and print it as **"Process B: Received message"** followed by the message.
+5. Remove the mapping using `munmap()` and close the file descriptor using `close()`.
+6. Remove the shared memory object from the system using `shm_unlink()`.
+7. Return 0 and end the program.
+
+---
+
+## Program
+
+> **Note:** Run the writer program first, and then run the reader program on the same QNX system. The reader needs the shared memory object created by the writer. The reader program does not check for errors, so running it before the writer will make it crash.
+
+### Writer Program (Process A)
+
+```c
+//writer
+
+#include <stdio.h>
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <string.h>
+
+int main()
+{
+    int fd;
+    char *ptr;
+
+    fd = shm_open("/demo_shm", O_CREAT | O_RDWR, 0666);
+
+    if (fd == -1)
+    {
+        perror("shm_open");
+        return 1;
+    }
+
+    if (ftruncate(fd, 1024) == -1)
+    {
+        perror("ftruncate");
+        return 1;
+    }
+
+    ptr = mmap(NULL, 1024,
+               PROT_READ | PROT_WRITE,
+               MAP_SHARED, fd, 0);
+
+    if (ptr == MAP_FAILED)
+    {
+        perror("mmap");
+        return 1;
+    }
+
+    strcpy(ptr, "Hello from QNX Process A!");
+
+    printf("Writer: Message written to shared memory\n");
+
+    munmap(ptr, 1024);
+    close(fd);
+
+    return 0;
+}
+```
+
+### Reader Program (Process B)
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/neutrino.h>
-#include <sys/syspage.h>
+#include <fcntl.h>
+#include <sys/mman.h>
 #include <unistd.h>
 
-int main(int argc, char *argv[])
+int main()
 {
-    int irq = 1;           // interrupt number (example: keyboard)
-    int id;
-    int count = 0;
+    int fd;
+    char *ptr;
 
-    printf("Simple Interrupt \n");
+    /* Open existing shared memory */
+    fd = shm_open("/demo_shm", O_RDWR, 0666);
 
-    /* Attach interrupt */
-    id = InterruptAttach(irq, NULL, NULL, 0, 0);
-    if (id == -1)
-    {
-        perror("InterruptAttach");
-        return EXIT_FAILURE;
-    }
+    /* Map shared memory */
+    ptr = mmap(NULL, 1024,
+               PROT_READ | PROT_WRITE,
+               MAP_SHARED, fd, 0);
 
-    printf("Attached to interrupt %d\n", irq);
+    /* Read data */
+    printf("Process B: Received message: %s\n", ptr);
 
-    while (1)
-    {
-        /* Wait for interrupt */
-        InterruptWait(0, NULL);
+    /* Cleanup */
+    munmap(ptr, 1024);
+    close(fd);
 
-        printf("Interrupt received! , Count is %d\n", count);
-        count++;
-    }
+    /* Remove shared memory object */
+    shm_unlink("/demo_shm");
 
     return 0;
 }
@@ -86,26 +150,36 @@ int main(int argc, char *argv[])
 
 ---
 
-# Expected Output
+## Sample Output
 
-```text id="bl34ke"
-Simple Interrupt 
-Attached to interrupt 1
-Interrupt received! , Count is 0
-Interrupt received! , Count is 1
-Interrupt received! , Count is 2
-Interrupt received! , Count is 3
-Interrupt received! , Count is 4
-...
+### Writer Terminal
+
+```text
+Writer: Message written to shared memory
 ```
 
-*(The counter increases each time the interrupt occurs.)*
+### Reader Terminal
+
+```text
+Process B: Received message: Hello from QNX Process A!
+```
+
+*(The reader removes the shared memory object after reading, so the message can be read only once. To read it again, run the writer again.)*
+
 ---
 
-# Output
+## Output
+
+<!-- Student: paste your output screenshots here (writer terminal and reader terminal), e.g. ![Output Image](output.png) -->
+
+<br>
+<br>
+<br>
+<br>
+
 ---
 
-# Result
+## Result
+Thus, two processes were successfully made to communicate using POSIX shared memory on the QNX operating system running in a VMware virtual machine. The writer created the shared memory object and wrote a message into it, and the reader read the message from the same shared memory and then removed the object.
 
-Thus, the **hardware interrupt handling mechanism in QNX** was successfully implemented using `InterruptAttach()` and `InterruptWait()`.
-The program correctly detected interrupts and **maintained a counter showing the number of interrupts received**.
+---
