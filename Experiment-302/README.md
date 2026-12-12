@@ -2,8 +2,11 @@
 
 ---
 
-## Objective  
-To create, build, and execute a menu-driven client program and a server program in QNX that communicate using message passing. The client sends a request containing a request type and two integers. The server uses a `switch` statement on the request type to perform addition, multiplication, or return the current date and time, and sends the reply back to the client. The request and reply structures are shared through a common header file (`common.h`). The programs run on QNX inside a VMware virtual machine.
+## Scenario-Based Question
+
+**Scenario:** A QNX-based server provides a few simple services to client programs. A user at the client wants to choose a service from a menu: add two numbers, multiply two numbers, or get the current date and time from the server.
+
+**Question:** Write a server program and a client program for QNX that communicate using message passing and share a common header file (`common.h`) for the request and reply structures. The client should display a menu (1. Addition, 2. Multiplication, 3. Get Current Date and Time, 4. Exit), send the chosen request type and numbers to the server, and display the reply. The server should wait for requests continuously, use a `switch` statement on the request type to calculate the sum or the product or to get the current date and time, and send the result back to the client.
 
 ---
 
