@@ -167,7 +167,10 @@ Result received = 20
 
 ## Output
 
-<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) -->
+<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) --><img width="909" height="531" alt="WhatsApp Image 2026-12-18 at 7 58 08 PM" src="https://github.com/user-attachments/assets/0cf4493a-efc1-4c47-afa9-5300080820e5" />
+<img width="923" height="546" alt="WhatsApp Image 2026-12-18 at 7 58 09 PM" src="https://github.com/user-attachments/assets/b6e0aa8a-2830-49a2-8bdf-6913913be354" />
+
+<img width="913" height="534" alt="WhatsApp Image 2026-12-18 at 7 58 09 PM (1)" src="https://github.com/user-attachments/assets/c587dc94-1728-492b-b555-5097cec92d3f" />
 
 <br>
 <br>
