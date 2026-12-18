@@ -475,7 +475,10 @@ Client exiting...
 
 ## Output
 
-<!-- Student: paste your output screenshots here (server terminal and client terminal), e.g. ![Output Image](output.png) -->
+<!-- Student: paste your output screenshots here (server terminal and client terminal), e.g. ![Output Image](output.png) --><img width="874" height="505" alt="WhatsApp Image 2026-12-18 at 7 58 22 PM" src="https://github.com/user-attachments/assets/2308c743-dc65-4879-b21c-445f18defa4b" />
+<img width="885" height="535" alt="WhatsApp Image 2026-12-18 at 7 58 22 PM (1)" src="https://github.com/user-attachments/assets/aac8fc0e-fc5b-4bcd-9318-47ece700f7ef" />
+
+<img width="869" height="505" alt="WhatsApp Image 2026-12-18 at 7 58 23 PM" src="https://github.com/user-attachments/assets/3a3271d1-6fea-4d01-9a3e-61365af2a159" />
 
 <br>
 <br>
