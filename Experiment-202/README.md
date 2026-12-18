@@ -124,7 +124,8 @@ Final Counter Value = 10
 
 ## Output
 
-<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) -->
+<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) --><img width="879" height="554" alt="WhatsApp Image 2026-12-18 at 7 57 30 PM" src="https://github.com/user-attachments/assets/81d9bf35-9c1a-464a-ac4e-e919c3dd9c60" />
+
 
 <br>
 <br>
