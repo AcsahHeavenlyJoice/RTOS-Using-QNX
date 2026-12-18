@@ -125,7 +125,8 @@ Actual: 4.512345 ms
 
 ## Output
 
-<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) -->
+<!-- Student: paste your output screenshot here, e.g. ![Output Image](output.png) --><img width="1080" height="623" alt="WhatsApp Image 2026-12-18 at 7 59 11 PM" src="https://github.com/user-attachments/assets/ce85ebb5-76bd-48c8-af9e-4757f8703ea4" />
+
 
 <br>
 <br>
