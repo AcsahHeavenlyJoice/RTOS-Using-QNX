@@ -175,7 +175,10 @@ Server replied: Operation completed
 
 ## Output
 
-<!-- Student: paste your output screenshots here (server terminal and client terminal), e.g. ![Output Image](output.png) -->
+<!-- Student: paste your output screenshots here (server terminal and client terminal), e.g. ![Output Image](output.png) --><img width="1080" height="628" alt="WhatsApp Image 2026-12-18 at 7 58 35 PM" src="https://github.com/user-attachments/assets/60b3779f-a2dd-424f-9b63-220488eac643" />
+<img width="1079" height="655" alt="WhatsApp Image 2026-12-18 at 7 58 35 PM (1)" src="https://github.com/user-attachments/assets/ba5b2ca4-fbe5-434b-bb43-9587562a0b88" />
+<img width="1080" height="626" alt="WhatsApp Image 2026-12-18 at 7 58 36 PM" src="https://github.com/user-attachments/assets/794d5953-8954-4531-9337-0e5a4ddf47f7" />
+
 
 <br>
 <br>
